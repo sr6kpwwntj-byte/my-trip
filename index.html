@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dompet Mochi: uang trip Jakarta–Bogor</title>
+<meta name="claude:search" content="Pencatat keuangan pribadi untuk trip 5 hari (19–23 Desember 2026). Catat makan, transport, tiket, jajan, belanja, oleh-oleh; lihat sisa uang, jatah per hari, dan grafik. Ada maskot koin kucing bernama Mochi yang berubah ekspresi sesuai kondisi dompet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6F6F1;--card:#fff;--ink:#2B2A4C;--mut:#6B6A8C;--line:#D3E8E1;--pink:#FF7A9C;--gold:#FFC845;--sky:#5BB8F5;--ok:#2DBE8B;--warn:#FF9F43;--bad:#EF4F6D;--soft:#F2FBF8;color-scheme:light;
+--d:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--b:"Nunito","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16152B;--card:#232246;--ink:#F1F0FF;--mut:#A9A8D0;--line:#363569;--soft:#1C1B38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16152B;--card:#232246;--ink:#F1F0FF;--mut:#A9A8D0;--line:#363569;--soft:#1C1B38;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 15px/1.45 var(--b);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{display:flex;align-items:center;gap:10px;padding-top:6px}
+.mwrap{position:relative;width:112px;height:112px;flex:none}
+.mascot{width:112px;height:112px;overflow:visible;animation:float 3.2s ease-in-out infinite;cursor:pointer}
+@keyframes float{50%{transform:translateY(-6px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mascot [class^="m-"]{display:none}
+.mood-happy .m-happy,.mood-ok .m-ok,.mood-worry .m-worry,.mood-shock .m-shock{display:block}
+.mood-shock .eye{animation:none;transform:scale(1.25)}
+.mood-shock{animation:shake .5s infinite!important}
+.mood-worry{animation:float 3.2s ease-in-out infinite,tremble .35s infinite!important}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}
+@keyframes tremble{50%{margin-left:1.5px}}
+.mascot.hop{animation:hop .65s ease-out!important}
+@keyframes hop{0%{transform:scale(1,1)}20%{transform:scale(1.12,.86)}50%{transform:translateY(-22px) scale(.94,1.1)}80%{transform:scale(1.08,.92)}100%{transform:scale(1,1)}}
+.coin{position:absolute;left:44px;top:34px;font-size:20px;pointer-events:none;animation:fly .95s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+.bubble{position:relative;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;padding:10px 14px;font-weight:800;box-shadow:3px 3px 0 var(--ink);min-height:56px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-11px;top:50%;width:16px;height:16px;background:var(--card);border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.bubble.pop{animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px}
+h2{font:800 18px/1.2 var(--d);margin:0 0 10px}
+.lbl,.trio span,.cap{color:var(--mut);font-size:13px;font-weight:700}
+.big{font:800 40px/1.1 var(--d);margin:2px 0 10px;letter-spacing:-.5px}
+.big.neg{color:var(--bad)}
+.bar{height:16px;border-radius:99px;background:var(--soft);border:2px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--ok);transition:width .7s cubic-bezier(.3,1.4,.5,1),background .4s}
+.trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin-top:12px}
+.trio b{display:block;font:800 16px var(--d)}
+.trio input{width:100%;border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:5px 8px;font:800 16px var(--d)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:6px 14px;text-align:center;line-height:1.2;transition:transform .2s,background .2s}
+.tabs button small{display:block;color:var(--mut);font-size:12px}
+.tabs button:active{transform:scale(.94)}
+.tabs button[aria-selected="true"]{background:var(--pink);border-color:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--ink)}
+.tabs button[aria-selected="true"] small{color:#fff}
+.amt{width:100%;border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:10px 14px;font:800 26px var(--d)}
+.amt.bad{animation:shake .4s;border-color:var(--bad)}
+.quick{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.quick button{border:2px solid var(--line);background:var(--soft);border-radius:99px;padding:3px 12px;font-weight:800}
+.quick button:active{background:var(--gold)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cats button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:8px 2px;font-size:12px;line-height:1.2;transition:transform .15s}
+.cats button span{display:block;font-size:24px;transition:transform .2s}
+.cats button[aria-pressed="true"]{background:var(--gold);border-color:var(--ink);color:#2B2A4C;box-shadow:2px 2px 0 var(--ink);transform:translateY(-2px)}
+.cats button[aria-pressed="true"] span{transform:scale(1.2) rotate(-6deg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.row2 select,.note{width:100%;border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 10px;font-weight:700}
+.note{margin-bottom:12px}
+.go{width:100%;border:2.5px solid var(--ink);background:var(--pink);color:#fff;border-radius:18px;padding:12px;font:800 18px var(--d);box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.go:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;height:130px;align-items:end;position:relative;margin-top:10px}
+.days .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;border:0;padding:0;font-size:11px}
+.days .col span{line-height:16px;height:16px}
+.days .trk{width:100%;flex:1;display:flex;align-items:flex-end;border-radius:10px;background:var(--soft)}
+.days .fill{width:100%;border-radius:10px;background:var(--sky);height:0;transition:height .7s cubic-bezier(.3,1.4,.5,1)}
+.days .fill.over{background:var(--bad)}
+.days .line{position:absolute;left:0;right:0;border-top:2px dashed var(--warn);pointer-events:none;transition:bottom .5s}
+.cb{display:grid;grid-template-columns:92px 1fr auto;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.cb .t{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.cb .t i{display:block;height:100%;width:0;border-radius:99px;transition:width .7s cubic-bezier(.3,1.4,.5,1)}
+.it{display:grid;grid-template-columns:42px 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:2px dashed var(--line);animation:in .35s ease-out;transition:opacity .25s,transform .25s}
+.it:first-of-type{border-top:0}
+.it.out{opacity:0;transform:translateX(40px)}
+@keyframes in{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.em{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.it b{display:block}
+.it small{color:var(--mut);font-size:12px}
+.it .p{font:800 16px var(--d);color:var(--bad)}
+.x{border:0;background:none;color:var(--mut);font-size:18px;padding:4px 8px;border-radius:10px}
+.x:hover{background:var(--soft);color:var(--bad)}
+.empty{text-align:center;color:var(--mut);padding:14px 6px}
+.rst{justify-self:center;border:2px solid var(--line);background:none;border-radius:99px;padding:6px 16px;color:var(--mut)}
+.rst.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="mwrap" id="mwrap">
+      <svg id="mascot" class="mascot mood-happy" viewBox="0 0 120 120" role="img" aria-label="Mochi, maskot koin kucing">
+        <ellipse cx="44" cy="113" rx="11" ry="6" fill="#FFC845" stroke="#2B2A4C" stroke-width="3"/>
+        <ellipse cx="76" cy="113" rx="11" ry="6" fill="#FFC845" stroke="#2B2A4C" stroke-width="3"/>
+        <path d="M26 50 L21 12 L55 30 Z" fill="#FFC845" stroke="#2B2A4C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M94 50 L99 12 L65 30 Z" fill="#FFC845" stroke="#2B2A4C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M29 40 L27 22 L44 31 Z" fill="#FF9EB7"/><path d="M91 40 L93 22 L76 31 Z" fill="#FF9EB7"/>
+        <circle cx="60" cy="68" r="44" fill="#FFC845" stroke="#2B2A4C" stroke-width="3"/>
+        <circle cx="60" cy="68" r="37" fill="none" stroke="#F0A800" stroke-width="2" stroke-dasharray="3 5"/>
+        <text x="60" y="52" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#C98A00">Rp</text>
+        <g class="eye"><ellipse cx="44" cy="70" rx="5.5" ry="7.5" fill="#2B2A4C"/><circle cx="46" cy="67" r="2" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="76" cy="70" rx="5.5" ry="7.5" fill="#2B2A4C"/><circle cx="78" cy="67" r="2" fill="#fff"/></g>
+        <ellipse cx="32" cy="83" rx="7" ry="4" fill="#FF7A9C" opacity=".6"/><ellipse cx="88" cy="83" rx="7" ry="4" fill="#FF7A9C" opacity=".6"/>
+        <g stroke="#2B2A4C" stroke-width="2" stroke-linecap="round"><path d="M16 76 L28 78 M16 84 L28 83 M104 76 L92 78 M104 84 L92 83"/></g>
+        <path class="m-happy" d="M49 83 Q60 96 71 83 Z" fill="#FF7A9C" stroke="#2B2A4C" stroke-width="3" stroke-linejoin="round"/>
+        <path class="m-ok" d="M51 87 Q60 92 69 87" fill="none" stroke="#2B2A4C" stroke-width="3" stroke-linecap="round"/>
+        <g class="m-worry"><path d="M50 91 Q55 85 60 91 Q65 97 70 91" fill="none" stroke="#2B2A4C" stroke-width="3" stroke-linecap="round"/><path d="M98 48 Q103 57 98 60 Q93 57 98 48 Z" fill="#5BB8F5" stroke="#2B2A4C" stroke-width="2"/></g>
+        <ellipse class="m-shock" cx="60" cy="90" rx="6" ry="8" fill="#2B2A4C"/>
+      </svg>
+    </div>
+    <div class="bubble" id="bubble">Halo, aku Mochi!</div>
+  </section>
+
+  <section class="card">
+    <div class="lbl">Sisa uang trip</div>
+    <div class="big" id="left">Rp0</div>
+    <div class="bar" role="progressbar" aria-label="Uang terpakai" id="pbar"><i id="bar"></i></div>
+    <div class="trio">
+      <div><span>Terpakai</span><b id="spent">Rp0</b></div>
+      <div><span>Budget total</span><input id="budget" type="number" inputmode="numeric" min="0" step="10000" aria-label="Budget total"></div>
+      <div><span>Jatah per hari</span><b id="daily">Rp0</b></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Pilih hari"></nav>
+
+  <section class="card">
+    <h2>Catat pengeluaran</h2>
+    <input class="amt" id="amt" type="number" inputmode="numeric" min="0" placeholder="Rp 0" aria-label="Jumlah uang">
+    <div class="quick" id="quick"></div>
+    <div class="cats" id="cats"></div>
+    <div class="row2"><select id="day" aria-label="Hari"></select>
+      <select id="pay" aria-label="Bayar pakai"><option>Tunai</option><option>QRIS</option><option>E-wallet</option><option>Transfer</option><option>Kartu</option></select></div>
+    <input class="note" id="note" type="text" maxlength="60" placeholder="Catatan, misal: soto mie Bogor" aria-label="Catatan">
+    <button class="go" id="go">Catat!</button>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2 id="ctitle">Pengeluaran per hari</h2><span class="cap" id="ctot"></span></div>
+    <div class="days" id="days"></div>
+    <div class="cap" style="margin-top:6px">Garis oranye = jatah per hari. Sentuh batang untuk melihat harinya.</div>
+    <h2 style="margin-top:18px">Ke mana uangnya pergi?</h2>
+    <div id="cbars"></div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2 id="ltitle">Catatan</h2><span class="cap" id="lcount"></span></div>
+    <div id="list"></div>
+  </section>
+
+  <button class="rst" id="reset">Hapus semua catatan</button>
+</main>
+
+<script>
+(function(){
+var DAYS=[["Sab",19],["Min",20],["Sen",21],["Sel",22],["Rab",23]];
+var CATS=[["makan","🍜","Makan","#FF9F43"],["transport","🛵","Transport","#5BB8F5"],["tiket","🎟️","Tiket","#B388FF"],["jajan","🧋","Jajan","#FF7A9C"],["belanja","🛍️","Belanja","#2DBE8B"],["oleh","🎁","Oleh-oleh","#F0506E"],["inap","🛏️","Penginapan","#6C7BFF"],["lain","✨","Lainnya","#8D8BB0"]];
+var KEY="dompet-mochi-v1",S={budget:1000000,items:[]};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.items)){S.items=p.items;if(isFinite(+p.budget))S.budget=+p.budget}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var rp=function(n){return "Rp"+Math.round(n).toLocaleString("id-ID")};
+var kk=function(n){return n>=1e6?(n/1e6).toFixed(1).replace(".0","")+"jt":n>=1000?Math.round(n/1000)+"rb":""+n};
+var cat=function(k){return CATS.filter(function(c){return c[0]===k})[0]||CATS[7]};
+var now=new Date(),ti=(now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()>=19&&now.getDate()<=23)?now.getDate()-19:-1;
+var view=ti>=0?ti:-1,pickCat="makan",lastMsg="",reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var mk=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function bubble(t){var b=$("bubble");b.textContent=t;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+function mood(m){$("mascot").setAttribute("class","mascot mood-"+m)}
+function tween(el,to){var from=el._v||0;el._v=to;if(reduce||from===to){el.textContent=rp(to);return}
+  var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=rp(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function burst(){if(reduce)return;var w=$("mwrap");for(var i=0;i<8;i++){var c=mk("span","coin","🪙");c.style.setProperty("--dx",(Math.random()*120-60)+"px");c.style.setProperty("--dy",(-30-Math.random()*70)+"px");c.style.setProperty("--r",(Math.random()*360)+"deg");w.appendChild(c);setTimeout(function(c){return function(){c.remove()}}(c),1000)}}
+function hop(){var m=$("mascot");m.classList.remove("hop");void m.getBoundingClientRect();m.classList.add("hop");setTimeout(function(){m.classList.remove("hop")},700)}
+
+function sum(list){return list.reduce(function(a,i){return a+i.amt},0)}
+function render(){
+  var tot=sum(S.items),left=S.budget-tot,pct=S.budget>0?tot/S.budget:(tot>0?2:0),daily=S.budget/5;
+  var L=$("left");tween(L,left);L.classList.toggle("neg",left<0);
+  $("spent").textContent=rp(tot);$("daily").textContent=rp(daily);
+  var b=$("bar");b.style.width=Math.min(100,pct*100)+"%";b.style.background=pct>1?"var(--bad)":pct>.8?"var(--warn)":"var(--ok)";
+  $("pbar").setAttribute("aria-valuenow",Math.round(Math.min(100,pct*100)));
+  if(document.activeElement!==$("budget"))$("budget").value=S.budget;
+  // tabs
+  var tb=$("tabs");tb.textContent="";
+  [-1,0,1,2,3,4].forEach(function(d){var bt=mk("button");bt.setAttribute("role","tab");bt.setAttribute("aria-selected",d===view);
+    bt.appendChild(mk("span","",d<0?"Semua":"Hari "+(d+1)));bt.appendChild(mk("small","",d<0?"5 hari":DAYS[d][0]+" "+DAYS[d][1]));
+    bt.onclick=function(){view=d;if(d>=0)$("day").value=d;render()};tb.appendChild(bt)});
+  // scope
+  var sc=view<0?S.items:S.items.filter(function(i){return i.day===view}),st=sum(sc);
+  $("ctot").textContent=view<0?"Total "+rp(st):"Hari "+(view+1)+": "+rp(st)+" dari "+rp(daily);
+  // day chart
+  var by=[0,1,2,3,4].map(function(d){return sum(S.items.filter(function(i){return i.day===d}))});
+  var sc2=Math.max(daily*1.3,Math.max.apply(null,by)*1.1,1),dc=$("days");dc.textContent="";
+  by.forEach(function(v,d){var c=mk("button","col");c.setAttribute("aria-label","Hari "+(d+1)+": "+rp(v));
+    c.appendChild(mk("span","",v?kk(v):"-"));var tr=mk("div","trk"),f=mk("div","fill"+(v>daily&&daily>0?" over":""));tr.appendChild(f);c.appendChild(tr);
+    c.appendChild(mk("span","",DAYS[d][1]+" Des"));c.onclick=function(){view=d;$("day").value=d;render()};dc.appendChild(c);
+    setTimeout(function(){f.style.height=(v/sc2*100)+"%"},30)});
+  var ln=mk("div","line");ln.style.bottom="calc(19px + (100% - 38px) * "+Math.min(1,daily/sc2)+")";dc.appendChild(ln);
+  // category bars
+  var cb=$("cbars");cb.textContent="";var cs=CATS.map(function(c){return [c,sum(sc.filter(function(i){return i.cat===c[0]}))]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  if(!cs.length)cb.appendChild(mk("div","empty","Belum ada data untuk dilihat."));
+  cs.forEach(function(x){var r=mk("div","cb");r.appendChild(mk("span","",x[0][1]+" "+x[0][2]));var t=mk("div","t"),i=mk("i");i.style.background=x[0][3];t.appendChild(i);r.appendChild(t);
+    r.appendChild(mk("span","",rp(x[1])+" ("+Math.round(x[1]/st*100)+"%)"));cb.appendChild(r);setTimeout(function(){i.style.width=(x[1]/st*100)+"%"},30)});
+  // list
+  var ls=$("list");ls.textContent="";$("ltitle").textContent=view<0?"Semua catatan":"Catatan Hari "+(view+1);$("lcount").textContent=sc.length+" catatan";
+  if(!sc.length)ls.appendChild(mk("div","empty","Belum ada catatan. Isi jumlah di atas, pilih kategori, lalu tekan Catat!"));
+  sc.forEach(function(i){var c=cat(i.cat),r=mk("div","it"),e=mk("div","em",c[1]);e.style.background=c[3]+"33";r.appendChild(e);
+    var m=mk("div");m.appendChild(mk("b","",i.note||c[2]));m.appendChild(mk("small","","Hari "+(i.day+1)+", "+DAYS[i.day][1]+" Des, "+i.pay));r.appendChild(m);
+    r.appendChild(mk("span","p","−"+rp(i.amt)));var x=mk("button","x","✕");x.setAttribute("aria-label","Hapus catatan");
+    x.onclick=function(){r.classList.add("out");setTimeout(function(){S.items=S.items.filter(function(z){return z.id!==i.id});save();bubble("Catatan dihapus. Saldo balik lagi!");render()},reduce?0:250)};r.appendChild(x);ls.appendChild(r)});
+  // mascot
+  var td=ti>=0?sum(S.items.filter(function(i){return i.day===ti})):0,over=ti>=0&&daily>0&&td>daily;
+  var m,msg;
+  if(pct>1){m="shock";msg="Waduh, budget lewat "+rp(-left)+"! Yuk rem dulu jajannya."}
+  else if(pct>.8||over){m="worry";msg=over&&pct<=.8?"Jatah hari ini sudah kelewat nih…":"Hmm, uangnya tinggal "+rp(left)+". Hati-hati ya!"}
+  else if(!S.items.length){m="happy";msg="Halo, aku Mochi! Catat setiap pengeluaranmu biar dompet tetap kenyang."}
+  else if(pct>.5){m="ok";msg="Sudah separuh jalan. Sisa "+rp(left)+", tetap hemat ya!"}
+  else{m="happy";msg="Aman! Dompetmu masih gemuk, sisa "+rp(left)+"."}
+  mood(m);if(msg!==lastMsg&&!render.keep){bubble(msg)}lastMsg=msg;render.keep=false;
+}
+
+// form
+var cw=$("cats");CATS.forEach(function(c){var b=mk("button");b.setAttribute("aria-pressed",c[0]===pickCat);b.appendChild(mk("span","",c[1]));b.appendChild(document.createTextNode(c[2]));
+  b.onclick=function(){pickCat=c[0];[].forEach.call(cw.children,function(x){x.setAttribute("aria-pressed",x===b)})};cw.appendChild(b)});
+[5000,10000,20000,50000].forEach(function(n){var b=mk("button","","+"+kk(n));b.onclick=function(){$("amt").value=(+$("amt").value||0)+n};$("quick").appendChild(b)});
+DAYS.forEach(function(d,i){var o=mk("option","","Hari "+(i+1)+" ("+d[0]+" "+d[1]+" Des)");o.value=i;$("day").appendChild(o)});
+$("day").value=view>=0?view:0;
+function add(){var a=Math.round(+$("amt").value);
+  if(!(a>0)){var f=$("amt");f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");bubble("Isi jumlah uangnya dulu ya!");f.focus();return}
+  var c=cat(pickCat),d=+$("day").value;
+  S.items.unshift({id:Date.now()+Math.random(),day:d,cat:pickCat,amt:a,note:$("note").value.trim(),pay:$("pay").value});save();
+  $("amt").value="";$("note").value="";if(view>=0)view=d;
+  render.keep=true;render();hop();burst();
+  var left=S.budget-sum(S.items);bubble("Nyam, "+c[2].toLowerCase()+" "+rp(a)+" dicatat! Sisa "+rp(left)+".");$("amt").focus()}
+$("go").onclick=add;$("amt").onkeydown=function(e){if(e.key==="Enter")add()};
+$("budget").onchange=function(){S.budget=Math.max(0,+this.value||0);save();render()};
+$("mascot").onclick=function(){hop();burst();var t=["Meong! Jangan lupa catat ya.","Dompet sehat, hati senang!","Jajan boleh, asal tercatat.","Aku jagain uangmu, tenang aja."];bubble(t[Math.floor(Math.random()*t.length)])};
+var rt;$("reset").onclick=function(){var b=this;if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Yakin? Tekan sekali lagi";rt=setTimeout(function(){b.classList.remove("sure");b.textContent="Hapus semua catatan"},3500);return}
+  clearTimeout(rt);b.classList.remove("sure");b.textContent="Hapus semua catatan";S.items=[];save();bubble("Semua bersih! Mulai lagi dari nol.");render()};
+render();
+})();
+</script>
+</body>
+</html>
